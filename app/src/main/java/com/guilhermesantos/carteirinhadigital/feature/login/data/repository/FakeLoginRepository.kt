@@ -33,11 +33,11 @@ class FakeAuthRepository : LoginRepository {
                 Result.success(
                     UsuarioLogado(
                         id = "1",
-                        nome = "Rafael Costa",
+                        nome = "Guilherme Santos",
                         matricula = "2026000001",
                         perfil = PerfilAcesso.ALUNO,
                         curso = "Desenvolvimento de Sistemas",
-                        turma = "2DEVEST-A",
+                        turma = "2DEVEST-B",
                         token = "token-fake-aluno"
                     )
                 )
