@@ -16,8 +16,6 @@ import com.guilhermesantos.carteirinhadigital.feature.login.domain.model.PerfilA
 @Composable
 fun AppNavHost(
     navController: NavHostController,
-    darkTheme: Boolean,
-    onDarkThemeChange: (Boolean) -> Unit,
     container: AppContainer
 ) {
 
@@ -70,8 +68,6 @@ fun AppNavHost(
             navController = navController,
             usuarioLogadoFlow = sessionViewModel.usuarioLogado,
             unidadeCurricularRepository = container.unidadeCurricularRepository,
-            darkTheme = darkTheme,
-            onDarkThemeChange = onDarkThemeChange,
             onLogout = {
                 sessionViewModel.limparSessao()
                 replaceGraph(
@@ -94,9 +90,10 @@ fun AppNavHost(
         )
 
         professorNavGraph(
+            navController = navController,
             usuarioLogadoFlow = sessionViewModel.usuarioLogado,
-            darkTheme = darkTheme,
-            onDarkThemeChange = onDarkThemeChange,
+            turmaRepository = container.turmaRepository,
+            unidadeCurricularProfessorRepository = container.unidadeCurricularProfessorRepository,
             onLogout = {
                 sessionViewModel.limparSessao()
                 replaceGraph(

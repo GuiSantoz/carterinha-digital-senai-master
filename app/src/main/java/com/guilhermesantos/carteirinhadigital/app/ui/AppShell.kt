@@ -40,6 +40,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.guilhermesantos.carteirinhadigital.R
 import com.guilhermesantos.carteirinhadigital.feature.login.domain.model.UsuarioLogado
+import com.guilhermesantos.carteirinhadigital.core.designsystem.theme.LocalDarkTheme
+import com.guilhermesantos.carteirinhadigital.core.designsystem.theme.LocalOnDarkThemeChange
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,12 +50,13 @@ fun AppShell(
     title: String,
     usuarioLogado: UsuarioLogado,
     canNavigateBack: Boolean,
-    darkTheme: Boolean,
-    onDarkThemeChange: (Boolean) -> Unit,
     onNavigateBack: () -> Unit,
     onLogout: () -> Unit,
     content: @Composable (PaddingValues) -> Unit
 ) {
+
+    val darkTheme = LocalDarkTheme.current
+    val onDarkThemeChange = LocalOnDarkThemeChange.current
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()

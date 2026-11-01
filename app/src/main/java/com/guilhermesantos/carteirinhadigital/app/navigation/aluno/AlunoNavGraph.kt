@@ -26,8 +26,6 @@ fun NavGraphBuilder.alunoNavGraph(
     navController: NavHostController,
     usuarioLogadoFlow: StateFlow<UsuarioLogado?>,
     unidadeCurricularRepository: UnidadeCurricularRepository,
-    darkTheme: Boolean,
-    onDarkThemeChange: (Boolean) -> Unit,
     onLogout: () -> Unit,
     onSessaoAusente: () -> Unit,
     onPerfilInvalido: (PerfilAcesso) -> Unit
@@ -36,9 +34,7 @@ fun NavGraphBuilder.alunoNavGraph(
         startDestination = AlunoRoutes.HOME,
         route = GraphRoutes.ALUNO
     ) {
-        composable(
-            route = AlunoRoutes.HOME
-        ) {
+        composable(route = AlunoRoutes.HOME) {
             ProfileGuard(
                 usuarioFlow = usuarioLogadoFlow,
                 perfilEsperado = PerfilAcesso.ALUNO,
@@ -50,8 +46,6 @@ fun NavGraphBuilder.alunoNavGraph(
                     title = "Início",
                     usuarioLogado = usuario,
                     canNavigateBack = false,
-                    darkTheme = darkTheme,
-                    onDarkThemeChange = onDarkThemeChange,
                     onNavigateBack = {},
                     onLogout = onLogout
                 ) { innerPadding ->
@@ -84,8 +78,6 @@ fun NavGraphBuilder.alunoNavGraph(
                     title = "Carteirinha",
                     usuarioLogado = usuario,
                     canNavigateBack = true,
-                    darkTheme = darkTheme,
-                    onDarkThemeChange = onDarkThemeChange,
                     onNavigateBack = {
                         navController.popBackStack()
                     },
@@ -123,8 +115,6 @@ fun NavGraphBuilder.alunoNavGraph(
                     title = "Unidades Curriculares",
                     usuarioLogado = usuario,
                     canNavigateBack = true,
-                    darkTheme = darkTheme,
-                    onDarkThemeChange = onDarkThemeChange,
                     onNavigateBack = {
                         navController.popBackStack()
                     },

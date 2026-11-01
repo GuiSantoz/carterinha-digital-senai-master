@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.guilhermesantos.carteirinhadigital.core.designsystem.component.AppLogo
 import com.guilhermesantos.carteirinhadigital.core.designsystem.component.NavigationButton
 import com.guilhermesantos.carteirinhadigital.core.designsystem.theme.AppTheme
 import com.guilhermesantos.carteirinhadigital.feature.login.domain.model.PerfilAcesso
@@ -36,6 +37,7 @@ fun HomeAlunoScreen(
         horizontalAlignment =
             Alignment.CenterHorizontally
     ) {
+        AppLogo()
         Text(
             text = "Olá, ${usuarioLogado.nome}",
             style = MaterialTheme.typography.headlineSmall,

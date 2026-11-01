@@ -1,8 +1,13 @@
 package com.guilhermesantos.carteirinhadigital.app.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.guilhermesantos.carteirinhadigital.feature.login.domain.model.PerfilAcesso
 import com.guilhermesantos.carteirinhadigital.feature.login.domain.model.UsuarioLogado
@@ -19,18 +24,31 @@ internal fun ProfileGuard(
     val usuario by usuarioFlow.collectAsStateWithLifecycle()
     val usuarioAtual = usuario
 
-    if (usuarioAtual == null) {
-        LaunchedEffect(Unit) {
-            onSessaoAusente()
+    when {
+        usuarioAtual == null -> {
+            LaunchedEffect(Unit) {
+                onSessaoAusente()
+            }
+            GuardLoading()
         }
-        return
-    }
 
-    if (usuarioAtual.perfil != perfilEsperado) {
-        LaunchedEffect(usuarioAtual.perfil) {
-            onPerfilInvalido(usuarioAtual.perfil)
+        usuarioAtual.perfil != perfilEsperado -> {
+            LaunchedEffect(usuarioAtual.perfil) {
+                onPerfilInvalido(usuarioAtual.perfil)
+            }
+            GuardLoading()
         }
-        return
+
+        else -> content(usuarioAtual)
     }
-    content(usuarioAtual)
+}
+
+@Composable
+private fun GuardLoading() {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator()
+    }
 }
